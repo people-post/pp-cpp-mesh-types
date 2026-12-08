@@ -1,0 +1,7 @@
+# pp-cpp-mesh-types's reviewers: pp-dude's (Hongwei, Kenneth, Leo), as for pp-cpp-core (capability-repos CR031, step 2).
+*                                    @yhw1630 @gzdemon77 @leofreiheit
+
+# Narrower owners, as in pp-cpp-core's CODEOWNERS (the last matching line wins).
+# CI, and what the build pulls in.
+.github/                             @yhw1630
+CMakeLists.txt                       @yhw1630
