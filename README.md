@@ -59,3 +59,9 @@ target_link_libraries(your_target PUBLIC pp_mesh_types)
 ```
 
 It needs pp-cpp-common v1.8.0 or newer; a build that already has `pp_common` keeps its own.
+
+## Releasing and contributing
+
+Releases are tags on `main` ([docs/RELEASE.md](docs/RELEASE.md)): semver on the headers under `include/mesh/types/`.
+Changes land by pull request, with the `required` check and one approving review; [AGENTS.md](AGENTS.md) has the
+rules for changes (pp-cpp-common only, paths and names are the contract), and `.github/CODEOWNERS` the reviewers.
