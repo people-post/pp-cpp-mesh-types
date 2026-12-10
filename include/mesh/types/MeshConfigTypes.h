@@ -53,12 +53,11 @@ struct MeshDhtConfig {
 };
 
 /**
- * How much a node serving others takes on (pp-browser docs/ops/CONFIGURATION.md `mesh.capacity`). Each is a hard
+ * How much a node serving others takes on (pp-dude docs/ops/CONFIGURATION.md `mesh.capacity`). Each is a hard
  * limit and the 1.0 of its pressure behind the service levels (N033); 0 = the default. A device ignores it.
  */
 struct MeshCapacityConfig {
-  /** Amp links: one per client, whatever it uses (kServerMaxLinks). */
-  size_t links = 0;
+  // The link table's size is MeshLimits::max_links (mesh/types/MeshLimits.h, v2.0): `links` left this struct.
   /** Parked answerers (circuit reservations; kCircuitMaxReservations). */
   size_t reservations = 0;
   /** Live 1:1 bridges (kCircuitMaxTunnels). */
