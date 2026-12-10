@@ -22,8 +22,16 @@ pp::mesh`), so call sites do not change when a repo moves to this one.
 | `ServiceLoad.h` | How busy a node is, per service it offers, as the node judges and reports it |
 | `MediaChannel.h` | A media frame's channel: track kind and level |
 | `MeshConfigTypes.h` | A node's capabilities, and its DHT, capacity and media-relay configuration |
+| `MeshLimits.h` | A host's limits (v2.0): the link table, Amp's budgets, the turn budget, the live paths' timers — the overrides a config carries (`mesh.limits`); pp-cpp-mesh holds the role presets |
 | `MeshExecutors.h` | Where a mesh hands work off its I/O lane, given by its host |
 | `PublicAddress.h` | Forwards to pp-cpp-common's `common/net/PublicAddress.h` (moved there in v1.8.0); leaves at the next major |
+
+## Versions
+
+- **v2.0.0** (pp-dude capability-repos CR031 step 9): `MeshCapacityConfig::links` leaves — the link table's size is
+  `MeshLimits::max_links`, in the new `MeshLimits.h` (the overrides' vocabulary, so a config carries them below
+  pp-cpp-mesh).
+- **v1.0.0**: all of `mesh/types` from pp-cpp-mesh v11.0.0, unchanged.
 
 ## Where it came from
 
