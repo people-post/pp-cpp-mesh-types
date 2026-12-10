@@ -4,9 +4,8 @@
 namespace pp::mesh {
 
 /**
- * A media frame's channel: track kind in the high nibble, level in the low nibble
- * (pp-browser docs/contracts/MEDIA_CHANNELS.md). Audio has no level; video levels are opaque ordered
- * integers (higher = more bits) whose meaning is the sending client's.
+ * A media frame's channel: track kind in the high nibble, level in the low nibble. Audio has no level;
+ * video levels are opaque ordered integers (higher = more bits) whose meaning is the sending client's.
  */
 enum class MediaTrackKind : uint8_t { Audio = 0, Video = 1 };
 

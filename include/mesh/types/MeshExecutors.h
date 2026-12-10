@@ -9,8 +9,7 @@
 namespace pp::mesh {
 
 /**
- * Where one mesh hands work off its I/O lane (docs/THREADING.md), given by its host per
- * instance. Nothing posted here may wait on the mesh.
+ * Where one mesh hands work off its I/O lane, given by its host per instance. Nothing posted here may wait on the mesh.
  *
  * A null executor runs the task inline on the caller: manual-drive test harnesses, which have no
  * threads to offer.

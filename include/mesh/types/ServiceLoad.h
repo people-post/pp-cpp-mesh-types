@@ -14,10 +14,10 @@
 namespace pp::mesh {
 
 /**
- * How busy a node is, per service it offers, as the node itself judges it
- * (docs/PEER_REACH.md § Service load). The node derives the level from whatever
- * is tight for it — links, reservations, bridges, media sessions, and what its
- * operator feeds in (CPU, uplink) — and sends the level, never the numbers, in
+ * How busy a node is, per service it offers, as the node itself judges it. The
+ * node derives the level from whatever is tight for it — links, reservations,
+ * bridges, media sessions, and what its operator feeds in (CPU, uplink) — and
+ * sends the level, never the numbers, in
  * its replies (`"load"`). A client acts on the level only: the node's rule can
  * change without one.
  */
@@ -108,7 +108,7 @@ public:
 
   /** `source`'s pressure on `service` now (clamped to 0..1). */
   void SetPressure(MeshService service, std::string_view source, double pressure);
-  /** The operator's draining (pp-node's state): every service takes nothing
+  /** The operator's draining (a serving node's state): every service takes nothing
    * new. */
   void SetDraining(bool draining);
   bool Draining() const;
@@ -160,7 +160,7 @@ public:
   /**
    * What `peer_id` said of `service` is forgotten; its next reply says it again. The circuit client does it when a
    * park it held on `peer_id` ended with the link: a phone whose seed was full and then crashed skipped the restarted,
-   * empty seed for the 2 min the old "full" stayed fresh (pp-browser STRESS_LAB, 2026-11-10).
+   * empty seed for the 2 min the old "full" stayed fresh (a stress-lab run, 2026-11-10).
    */
   void Forget(const std::string& peer_id, MeshService service);
 

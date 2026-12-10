@@ -6,7 +6,7 @@
 
 namespace pp::mesh {
 
-/** Affinity class for hop scoring (N014 / N020). */
+/** Affinity class for hop scoring. */
 enum class MeshHopAffinity {
   Contact = 0,
   DirectoryNode = 1,
@@ -24,8 +24,8 @@ enum class MeshReachabilityClass {
 };
 
 /**
- * What a candidate may be used for (docs/PEER_REACH.md § 3.1). The app decides per source and
- * pushes one list (`MeshHopPolicy`); the mesh reads each role's view from it.
+ * What a candidate may be used for. The app decides per source and pushes one list
+ * (`MeshHopPolicy`); the mesh reads each role's view from it.
  */
 enum MeshReachRole : uint32_t {
   /** Park / reserve, circuit R1 (the rendezvous surface). */
@@ -45,7 +45,7 @@ struct MeshHopCandidate {
   bool recently_failed = false;
   /** 0..1 residual capacity estimate; 1 = fully free. */
   double residual_capacity = 1.0;
-  /** From mesh directory capabilities (n-dir); used for media/circuit filters. */
+  /** From mesh directory capabilities; used for media/circuit filters. */
   bool advertises_media_relay = false;
   bool advertises_circuit_relay = false;
   /** `MeshReachRole` bits (0: none — a hop ranked for media only). */

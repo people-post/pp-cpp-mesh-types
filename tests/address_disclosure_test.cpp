@@ -14,7 +14,7 @@ AddressDisclosurePolicy PolicyWith(const DirectAudience audience) {
   return policy;
 }
 
-// projects/privacy P002: who may learn our address, per audience; Blocked never.
+// Who may learn our address, per audience; Blocked never.
 TEST(AddressDisclosureTest, AudienceDecidesWhoIsAllowed) {
   const auto everyone = PolicyWith(DirectAudience::Everyone);
   EXPECT_TRUE(everyone.AllowsDirect("QmStranger"));
@@ -45,7 +45,7 @@ TEST(AddressDisclosureTest, GateAllowsNothingUntilPublishedAndNullGateAllowsAll)
   EXPECT_TRUE(AllowsDirect(nullptr, "QmStranger")) << "unwired callers disclose as before";
 }
 
-// privacy Y2: public records (the directory) carry our addresses only for an everyone audience.
+// Public records (the directory) carry our addresses only for an everyone audience.
 TEST(AddressDisclosureTest, BlockedKeysAreKnown) {
   const auto policy = PolicyWith(DirectAudience::Everyone);
   EXPECT_TRUE(policy.IsBlocked("QmBlocked"));

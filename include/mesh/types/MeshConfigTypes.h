@@ -1,8 +1,7 @@
 #pragma once
 
 // Configuration types the mesh owns (capabilities, DHT, media relay, pricing, directory rows). Pure
-// data on pp-cpp-common only: an app embeds them in its own config (pp-browser's MeshConfig) without
-// depending on Amp.
+// data on pp-cpp-common only: an app embeds them in its own config without depending on Amp.
 
 #include <cstddef>
 #include <cstdint>
@@ -13,23 +12,23 @@ namespace pp::mesh {
 
 struct MeshCapabilities {
   /**
-   * Host circuit-relay bridge for NAT'd peers (n3 / N009).
+   * Host circuit-relay bridge for NAT'd peers.
    * Node + this flag → ServeInbound / publish. Clients consume org/contact
    * circuit for dialability without enabling this (CallStack AmpCircuitHopReach).
    */
   bool circuit_relay = false;
-  /** Host blind media forwarder (n4-media / N018). Default on for Node hosts. */
+  /** Host blind media forwarder. Default on for Node hosts. */
   bool media_relay = true;
-  /** Participate in AMP Kademlia peer routing (n2). Default off; Node only. */
+  /** Participate in AMP Kademlia peer routing. Default off; Node only. */
   bool dht = false;
   /**
-   * Advertise as opaque ledger RPC gateway (N029 Phase C prep).
+   * Advertise as opaque ledger RPC gateway (prepared ahead of the ledger transport).
    * Default off; no chain runtime required to store the flag.
    */
   bool ledger_gateway = false;
 };
 
-/** Tunables for mesh DHT (n2). Ignored when capabilities.dht is false. */
+/** Tunables for mesh DHT. Ignored when capabilities.dht is false. */
 struct MeshDhtConfig {
   /** TTL for self peer_routing records (seconds). Re-publish at ttl/2. */
   int record_ttl_seconds = 3600;
@@ -42,7 +41,7 @@ struct MeshDhtConfig {
    * `closer_peers` per answer (at most 20 on the wire). Default 20 — smaller for labs only.
    */
   int k_bucket_size = 20;
-  /** Inbound FIND_PEER/STORE grants per remote peer per window (n2-hard). */
+  /** Inbound FIND_PEER/STORE grants per remote peer per window. */
   int inbound_ops_per_peer_per_window = 60;
   /** Sliding window length for inbound rate limit (seconds). */
   int inbound_rate_window_seconds = 60;
@@ -53,8 +52,8 @@ struct MeshDhtConfig {
 };
 
 /**
- * How much a node serving others takes on (pp-dude docs/ops/CONFIGURATION.md `mesh.capacity`). Each is a hard
- * limit and the 1.0 of its pressure behind the service levels (N033); 0 = the default. A device ignores it.
+ * How much a node serving others takes on (its operator's `mesh.capacity`). Each is a hard limit and the 1.0 of
+ * its pressure behind the service levels (ServiceLoad.h); 0 = the default. A device ignores it.
  */
 struct MeshCapacityConfig {
   // The link table's size is MeshLimits::max_links (mesh/types/MeshLimits.h, v2.0): `links` left this struct.
@@ -66,7 +65,7 @@ struct MeshCapacityConfig {
   size_t group_calls = 0;
 };
 
-/** ↑/↓ ceilings for media_relay (N019). 0 = unbounded / ops default. */
+/** ↑/↓ ceilings for media_relay. 0 = unbounded / ops default. */
 struct MediaRelayBudgetConfig {
   int64_t node_capacity_up_bps = 0;
   int64_t node_capacity_down_bps = 0;
@@ -77,8 +76,8 @@ struct MediaRelayBudgetConfig {
 };
 
 /**
- * Which video levels this node's media_relay carries per publisher (peer-scoped-broadcast B009).
- * Levels are opaque ordered integers (pp-browser docs/contracts/MEDIA_CHANNELS.md).
+ * Which video levels this node's media_relay carries per publisher.
+ * Levels are opaque ordered integers (MediaChannel.h).
  */
 struct MediaRelayVideoConfig {
   /** Levels served; empty = any. */
@@ -90,7 +89,7 @@ struct MediaRelayVideoConfig {
 };
 
 /**
- * Per-capability relay pricing (N010 / P001).
+ * Per-capability relay pricing.
  * Protocol branches on rate (== 0 free); mode is a UX label only.
  */
 struct RelayPricingConfig {
@@ -102,7 +101,7 @@ struct MeshPricingConfig {
   RelayPricingConfig media_relay;
 };
 
-/** Cached infra row from GET /v1/mesh/nodes (N027 / n-dir / N029). */
+/** Cached infra row from GET /v1/mesh/nodes. */
 struct MeshDirectoryNode {
   std::string peer_id;
   std::vector<std::string> multiaddrs;
@@ -115,7 +114,7 @@ struct MeshDirectoryNode {
   int64_t seq = 0;
   std::string expires_at;
   std::string nickname;
-  /** What the node says it runs (N032; see MeshNodeHit): 0 / empty = not said. */
+  /** What the node says it runs (see MeshNodeHit): 0 / empty = not said. */
   int amp_wire = 0;
   std::string node_version;
   std::vector<std::string> features;
