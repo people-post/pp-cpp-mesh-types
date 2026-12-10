@@ -35,7 +35,7 @@ bool CircuitHopDialBookAllowsRegister(const std::string& multiaddr);
 bool CircuitHopMultiaddrIsUdpDialable(const std::string& multiaddr);
 
 /**
- * Prefer dialable advertise MAs (H002/N013): global `/ip6` > public `/ip4` > other ADP >
+ * Prefer dialable advertise MAs: global `/ip6` > public `/ip4` > other ADP >
  * first non-empty. Used for directory/DHT/contact hop PreferredMultiaddr selection.
  */
 std::string PreferredDialMultiaddr(const std::vector<std::string>& multiaddrs);

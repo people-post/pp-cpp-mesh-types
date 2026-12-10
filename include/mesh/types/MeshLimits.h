@@ -8,14 +8,13 @@
 namespace pp::mesh {
 
 /**
- * A host's limits, in one place (pp-cpp-mesh-types v2.0, with pp-cpp-mesh v12; pp-dude capability-repos CR031 step 9):
- * the link table, Amp's budgets, the io lane's turn budget and the live paths' timers. Vocabulary, so a config (a
- * product's, an operator's `mesh.limits`) can carry it below the mesh. One struct twice in pp-cpp-mesh: a role's preset
- * (PresetFor: every field set) and a host's overrides (MeshHostConfig::limits: each field set replaces the preset's,
- * one unset keeps it); EffectiveLimits merges the two — what the host runs with, every field set (MeshHost::Limits, the
- * operator snapshot's `limits`). For an Amp budget, 0 turns that limit off (Amp's meaning). An honest peer stays far
- * under every budget; past one, a datagram is dropped (its dialer resends) or an open refused — a delay, not a failure,
- * for the honest.
+ * A host's limits, in one place (v2.0): the link table, Amp's budgets, the io lane's turn budget and the live paths'
+ * timers. Vocabulary, so a config (an app's, an operator's `mesh.limits`) can carry it below the mesh. One struct twice
+ * in the library that runs the mesh: a role's preset (PresetFor: every field set) and a host's overrides
+ * (MeshHostConfig::limits: each field set replaces the preset's, one unset keeps it); EffectiveLimits merges the two —
+ * what the host runs with, every field set (MeshHost::Limits, the operator snapshot's `limits`). For an Amp budget, 0
+ * turns that limit off (Amp's meaning). An honest peer stays far under every budget; past one, a datagram is dropped
+ * (its dialer resends) or an open refused — a delay, not a failure, for the honest.
  */
 struct MeshLimits {
   // The link table.
@@ -44,7 +43,7 @@ struct MeshLimits {
   /**
    * Channel opens one peer may send a second. A serving node's allows a relay in front of many clients opening a
    * circuit's carrier channel each to it, and a hosted ledger's RPC, one channel a request: honest clients measured
-   * ~125 a second each, a ledger relay forwards thousands a second to its beacon (pp-dude CR031 step 6).
+   * ~125 a second each, a ledger relay forwards thousands a second to its beacon.
    */
   std::optional<uint32_t> opens;
   /** A peer's rekey requests answered at most this often (Amp rekeys only when asked; one held completes late). */
@@ -68,9 +67,9 @@ struct MeshLimits {
   /** The active path silent this long fails over to the standby (1.5 s), and is lost (3 s). */
   std::optional<std::chrono::milliseconds> active_silence_failover;
   std::optional<std::chrono::milliseconds> active_silence_lost;
-  /** k4: how long a set that lost its last path waits for a new one before it is gone (30 s). */
+  /** How long a set that lost its last path waits for a new one before it is gone (30 s). */
   std::optional<std::chrono::milliseconds> reconnect_window;
-  /** k3: how long a migration's handshake may take once its control channel is open (5 s). */
+  /** How long a migration's handshake may take once its control channel is open (5 s). */
   std::optional<std::chrono::milliseconds> migrate_timeout;
 };
 

@@ -4,10 +4,10 @@ The words people-post's libraries use about peers and the mesh, with no sockets 
 directory interface and a few pure functions. It depends on [pp-cpp-common](https://github.com/people-post/pp-cpp-common)
 only.
 
-Apps and libraries that talk about peers without running a mesh — pp-cpp-core's people, net, product and runtime;
-pp-cpp-comms — build on these, and pp-cpp-mesh builds its engines on the same ones, so each record has one
-definition. Headers keep the paths and names they had in pp-cpp-mesh (`#include "mesh/types/…"`, `namespace
-pp::mesh`), so call sites do not change when a repo moves to this one.
+Apps and libraries that talk about peers without running a mesh build on these, and the library that runs the mesh
+builds its engines on the same ones, so each record has one definition. Headers keep the paths and names they had
+before they moved here (`#include "mesh/types/…"`, `namespace pp::mesh`), so call sites do not change when a repo moves
+to this one.
 
 ## Contents
 
@@ -22,23 +22,21 @@ pp::mesh`), so call sites do not change when a repo moves to this one.
 | `ServiceLoad.h` | How busy a node is, per service it offers, as the node judges and reports it |
 | `MediaChannel.h` | A media frame's channel: track kind and level |
 | `MeshConfigTypes.h` | A node's capabilities, and its DHT, capacity and media-relay configuration |
-| `MeshLimits.h` | A host's limits (v2.0): the link table, Amp's budgets, the turn budget, the live paths' timers — the overrides a config carries (`mesh.limits`); pp-cpp-mesh holds the role presets |
+| `MeshLimits.h` | A host's limits (v2.0): the link table, Amp's budgets, the turn budget, the live paths' timers — the overrides a config carries (`mesh.limits`); the library that runs the mesh holds the role presets |
 | `MeshExecutors.h` | Where a mesh hands work off its I/O lane, given by its host |
 | `PublicAddress.h` | Forwards to pp-cpp-common's `common/net/PublicAddress.h` (moved there in v1.8.0); leaves at the next major |
 
 ## Versions
 
-- **v2.0.0** (pp-dude capability-repos CR031 step 9): `MeshCapacityConfig::links` leaves — the link table's size is
-  `MeshLimits::max_links`, in the new `MeshLimits.h` (the overrides' vocabulary, so a config carries them below
-  pp-cpp-mesh).
-- **v1.0.0**: all of `mesh/types` from pp-cpp-mesh v11.0.0, unchanged.
+- **v2.0.0**: `MeshCapacityConfig::links` leaves — the link table's size is `MeshLimits::max_links`, in the new
+  `MeshLimits.h` (the overrides' vocabulary, so a config carries them below the library that runs the mesh).
+- **v1.0.0**: all of `mesh/types` as the library that runs the mesh had them, unchanged.
 
 ## Where it came from
 
-Moved from pp-cpp-mesh **v11.0.0** (`include/mesh/types/`, `src/types/` and its tests), unchanged, in step 2 of the
-network layers ([pp-dude capability-repos CR031](https://github.com/people-post/pp-dude/blob/main/projects/capability-repos/DECISIONS.md),
-PHASES § P6); the history before the move is pp-cpp-mesh's. pp-cpp-mesh links this repo instead of building its own
-from its step 4; until then a build cannot have both (the configure says so).
+Moved, unchanged, from the library that runs the mesh (its `include/mesh/types/`, `src/types/` and their tests), so
+that what does not run a mesh can use the records without it; the history before the move is that library's. It now
+links this repo instead of building its own; a build cannot have both copies (the configure says so).
 
 ## Build
 
@@ -71,5 +69,7 @@ It needs pp-cpp-common v1.8.0 or newer; a build that already has `pp_common` kee
 ## Releasing and contributing
 
 Releases are tags on `main` ([docs/RELEASE.md](docs/RELEASE.md)): semver on the headers under `include/mesh/types/`.
-Changes land by pull request, with the `required` check and one approving review; [AGENTS.md](AGENTS.md) has the
-rules for changes (pp-cpp-common only, paths and names are the contract), and `.github/CODEOWNERS` the reviewers.
+The version moves in the last commit of the PR that releases it, and its merge commit is tagged once the PR's checks
+have passed. Changes land by pull request, with the `required` check and one approving review; [AGENTS.md](AGENTS.md)
+has the rules for changes (pp-cpp-common only, paths and names are the contract), and `.github/CODEOWNERS` the
+reviewers.

@@ -6,7 +6,7 @@
 
 namespace pp::mesh {
 
-/** Relay scope bands for escalate pick (N023). Bit flags.
+/** Relay scope bands for escalate pick. Bit flags.
  *  Shared vocabulary for mesh L4 + people hop policy — lives in common so domain
  *  peers (mesh, people) need not include each other. */
 enum class RelayScope : uint8_t {
@@ -23,7 +23,7 @@ inline constexpr RelayScopeMask kRelayScopeLinkSiteSocial = static_cast<RelaySco
                                                             static_cast<RelayScopeMask>(RelayScope::Site) |
                                                             static_cast<RelayScopeMask>(RelayScope::Social);
 
-/** Short-term consumer + volunteer provider default (N020 / N023). Excludes Public. */
+/** Short-term consumer + volunteer provider default. Excludes Public. */
 inline constexpr RelayScopeMask kRelayScopeShortTerm =
     kRelayScopeLinkSiteSocial | static_cast<RelayScopeMask>(RelayScope::Org);
 
@@ -33,7 +33,7 @@ inline bool RelayScopeMaskHas(RelayScopeMask mask, RelayScope scope) {
   return (mask & static_cast<RelayScopeMask>(scope)) != 0;
 }
 
-/** Whether an inbound relay dialer may use this node (N023 / nf). Header-only. */
+/** Whether an inbound relay dialer may use this node. Header-only. */
 inline bool RelayAdmissionAllowsDialer(RelayScopeMask serve_mask, const std::string& dialer_peer_id,
                                        const std::unordered_set<std::string>& contact_peer_ids) {
   if (dialer_peer_id.empty()) {

@@ -5,7 +5,7 @@
 namespace pp::mesh {
 namespace {
 
-// pp-browser docs/contracts/MEDIA_CHANNELS.md: one byte, kind in the high nibble, level in the low one.
+// One byte: kind in the high nibble, level in the low one.
 TEST(MediaChannelTest, KindAndLevelShareOneByte) {
   EXPECT_EQ(kMediaChannelAudio, 0x00);
   EXPECT_EQ(VideoChannel(1), 0x11);

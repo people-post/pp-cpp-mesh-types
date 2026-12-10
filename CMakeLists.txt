@@ -8,11 +8,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(PP_MESH_TYPES_BUILD_TESTS "Build pp-cpp-mesh-types tests" OFF)
 option(PP_MESH_TYPES_WARNINGS_AS_ERRORS "Treat compiler warnings as errors for pp-cpp-mesh-types targets" ON)
 
-# Until pp-cpp-mesh links this repo instead of building its own (pp-dude capability-repos CR031, step 4), a build that
-# has pp-cpp-mesh v11.0.0 or older defines this target too: the two copies cannot share one build.
+# A library above this one that still builds its own copy of these types (from before they moved here) defines this
+# target too: the two copies cannot share one build.
 if(TARGET pp_mesh_types)
-  message(FATAL_ERROR "pp_mesh_types is already defined (a pp-cpp-mesh that still builds its own types, v11.0.0 or "
-                      "older): take the types from one of them")
+  message(FATAL_ERROR "pp_mesh_types is already defined (a library that still builds its own copy of these types): "
+                      "take the types from one of them")
 endif()
 
 # pp-cpp-common: its release tag through FetchContent, or a local checkout through PP_CPP_COMMON_SOURCE_DIR; a consumer

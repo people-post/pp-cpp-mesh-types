@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * Shared directory / phone-book vocabulary (N027 / N029 / M009).
+ * Shared directory / phone-book vocabulary.
  * Domain peers (net, mesh, people, messaging) include this instead of each other.
  */
 
@@ -13,12 +13,12 @@
 
 namespace pp::mesh {
 
-/** Identity handle kinds on a Contact / directory hit (D079 / D096 / M009).
+/** Identity handle kinds on a Contact / directory hit.
  *  Account = person (communicating identity, and its relay inbox); PeerId = device endpoint;
  *  Blockchain (CAIP-10) = find/lookup. */
 enum class ContactIdKind { Account, PeerId, Blockchain, Custom };
 
-/** One device under an Account ID (M017). `updated_at` is Unix ms. */
+/** One device under an Account ID. `updated_at` is Unix ms. */
 struct DirectoryEndpoint {
   std::string peer_id;
   std::vector<std::string> multiaddrs;
@@ -47,11 +47,10 @@ struct DirectoryHit {
   std::vector<ContactId> ids;
   std::optional<std::string> account_id;
   /**
-   * The account's keys and their binding, as a key card carries them (pp-browser SIGNED_FORMATS § 2.2–2.3, RC020):
-   * `signing_public_key_b64` and `kem_public_key_b64` are typed blobs (pp-cpp-crypto `AlgId`: the algorithm id byte,
-   * then the key); `kem_binding_b64` is the KEM binding v2 blob, `u8 2 ‖ ext area ‖ LenBytes signature (typed)`, the
-   * account's signature binding the KEM key to it. The mesh carries them for the app and verifies nothing in them
-   * (docs/DIRECTORY.md).
+   * The account's keys and their binding, as a key card carries them (pp-specs `vectors/account_card_vectors.json`,
+   * `kem_binding_vectors.json`): `signing_public_key_b64` and `kem_public_key_b64` are typed blobs (the algorithm id
+   * byte, then the key); `kem_binding_b64` is the KEM binding v2 blob, `u8 2 ‖ ext area ‖ LenBytes signature (typed)`,
+   * the account's signature binding the KEM key to it. The mesh carries them for the app and verifies nothing in them.
    */
   std::optional<std::string> signing_public_key_b64;
   std::optional<std::string> kem_public_key_b64;
@@ -63,14 +62,14 @@ struct DirectoryHit {
   bool keys_update_needed = false;
   std::vector<DirectoryEndpoint> endpoints;
   std::vector<std::string> multiaddrs;
-  /** Initiation floor in pp_credit minor units; missing on wire → 0 (P001). */
+  /** Initiation floor in pp_credit minor units; missing on wire → 0. */
   int64_t initiation_floor = 0;
   std::optional<ProfileIconRef> icon;
-  /** person | mesh_node; empty → treat as person for people search (N029). */
+  /** person | mesh_node; empty → treat as person for people search. */
   std::string entity_kind;
   int64_t seq = 0;
   std::string expires_at;
-  /** Optional capability ads when provider includes them (N029). */
+  /** Optional capability ads when provider includes them. */
   bool has_capabilities = false;
   bool circuit_relay = false;
   bool media_relay = false;
@@ -82,7 +81,7 @@ struct MeshCapabilitiesAd {
   bool circuit_relay = false;
   bool media_relay = false;
   bool dht = false;
-  /** N029 Phase C prep — directory/config only until ledger transport ships. */
+  /** Prepared ahead of the ledger transport: directory/config only until it ships. */
   bool ledger_gateway = false;
 };
 
@@ -95,14 +94,13 @@ struct MeshNodeHit {
   std::string expires_at;
   /** person | mesh_node; default mesh_node for ListMeshNodes rows. */
   std::string entity_kind;
-  /** Monotonic directory/chain seq; 0 when provider omits (N029). */
+  /** Monotonic directory/chain seq; 0 when provider omits. */
   int64_t seq = 0;
   /**
-   * The account's keys and their binding, as a key card carries them (pp-browser SIGNED_FORMATS § 2.2–2.3, RC020):
-   * `signing_public_key_b64` and `kem_public_key_b64` are typed blobs (pp-cpp-crypto `AlgId`: the algorithm id byte,
-   * then the key); `kem_binding_b64` is the KEM binding v2 blob, `u8 2 ‖ ext area ‖ LenBytes signature (typed)`, the
-   * account's signature binding the KEM key to it. The mesh carries them for the app and verifies nothing in them
-   * (docs/DIRECTORY.md).
+   * The account's keys and their binding, as a key card carries them (pp-specs `vectors/account_card_vectors.json`,
+   * `kem_binding_vectors.json`): `signing_public_key_b64` and `kem_public_key_b64` are typed blobs (the algorithm id
+   * byte, then the key); `kem_binding_b64` is the KEM binding v2 blob, `u8 2 ‖ ext area ‖ LenBytes signature (typed)`,
+   * the account's signature binding the KEM key to it. The mesh carries them for the app and verifies nothing in them.
    */
   std::optional<std::string> signing_public_key_b64;
   std::optional<std::string> kem_public_key_b64;
@@ -113,8 +111,8 @@ struct MeshNodeHit {
    */
   bool keys_update_needed = false;
   /**
-   * What the node says it runs (N032): claims, so they may exclude it from candidates (a wire mismatch, a missing
-   * feature), never rank it higher. 0 / empty = not said (a node or directory before N032): dialed as before.
+   * What the node says it runs: claims, so they may exclude it from candidates (a wire mismatch, a missing
+   * feature), never rank it higher. 0 / empty = not said (an older node or directory): dialed as before.
    */
   int amp_wire = 0;
   std::string node_version;
