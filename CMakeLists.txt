@@ -8,7 +8,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Tests are this repository's own CI's: on when it is the top-level project, off inside another project's build
 # (pp-specs cpp-source-layout CS014).
 option(PP_MESH_TYPES_BUILD_TESTS "Build pp-cpp-mesh-types tests" ${PROJECT_IS_TOP_LEVEL})
-option(PP_MESH_TYPES_WARNINGS_AS_ERRORS "Treat compiler warnings as errors for pp-cpp-mesh-types targets" ON)
+# Compiler warnings fail the build at the top level (CI), and inside another project only when its root asks for it
+# with the shared PP_WARNINGS_AS_ERRORS (pp-specs cpp-source-layout CS014, CS018).
+if(DEFINED PP_WARNINGS_AS_ERRORS)
+  set(_pp_mesh_types_werror_default ${PP_WARNINGS_AS_ERRORS})
+else()
+  set(_pp_mesh_types_werror_default ${PROJECT_IS_TOP_LEVEL})
+endif()
+option(PP_MESH_TYPES_WARNINGS_AS_ERRORS "Treat compiler warnings as errors for pp-cpp-mesh-types targets" ${_pp_mesh_types_werror_default})
 
 # A library above this one that still builds its own copy of these types (from before they moved here) defines this
 # target too: the two copies cannot share one build.

@@ -37,7 +37,8 @@ What it needs and what it reads:
   applies to it.
 - **Options:** `PP_MESH_TYPES_BUILD_TESTS` (default: on only as the top-level project; with it on, a googletest the
   build already has, `GTest::gtest`, is used as it is, otherwise googletest 1.14.0 comes in under this repository's
-  binary folder), `PP_MESH_TYPES_WARNINGS_AS_ERRORS` (on: its own targets only), and pp-cpp-common's pin variables
+  binary folder), `PP_MESH_TYPES_WARNINGS_AS_ERRORS` (its own targets only; default: the shared `PP_WARNINGS_AS_ERRORS` when the build
+  sets it, otherwise on only as the top-level project), and pp-cpp-common's pin variables
   (`PP_CPP_COMMON_GIT_TAG`, `PP_CPP_COMMON_SOURCE_DIR`).
 - It sets no cache value of anyone else's and no directory-wide definitions.
 
