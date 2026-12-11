@@ -16,8 +16,7 @@ git push origin vX.Y.Z
 breaks a consumer's build is a major; additions are minors; fixes that change no surface are patches. The first is
 `v1.0.0`: the types as they left the library that runs the mesh, unchanged.
 
-**Pins:** this repo pins pp-cpp-common (`PP_CPP_COMMON_GIT_TAG` in `CMakeLists.txt`) and moves that pin first, then
-tags. Consumers (the libraries and apps above this one) pin a tag and move it in a pins-only PR after the tag, bottom
+**Pins:** this repo pins pp-cpp-common (`cmake/PpPins.cmake`) and moves that pin first, then tags. Consumers (the libraries and apps above this one) pin a tag and move it in a pins-only PR after the tag, bottom
 up. To work on this repo and a consumer at once, build the consumer against a checkout.
 
 **Maintenance:** a major that a supported app release still pins keeps a `release/vX` branch here for fixes; none

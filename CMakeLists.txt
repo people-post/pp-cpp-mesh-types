@@ -1,11 +1,13 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-mesh-types VERSION 2.1.0 LANGUAGES CXX)
+project(pp-cpp-mesh-types VERSION 2.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-option(PP_MESH_TYPES_BUILD_TESTS "Build pp-cpp-mesh-types tests" OFF)
+# Tests are this repository's own CI's: on when it is the top-level project, off inside another project's build
+# (pp-specs cpp-source-layout CS014).
+option(PP_MESH_TYPES_BUILD_TESTS "Build pp-cpp-mesh-types tests" ${PROJECT_IS_TOP_LEVEL})
 option(PP_MESH_TYPES_WARNINGS_AS_ERRORS "Treat compiler warnings as errors for pp-cpp-mesh-types targets" ON)
 
 # A library above this one that still builds its own copy of these types (from before they moved here) defines this
@@ -15,20 +17,13 @@ if(TARGET pp_mesh_types)
                       "take the types from one of them")
 endif()
 
-# pp-cpp-common: its release tag through FetchContent, or a local checkout through PP_CPP_COMMON_SOURCE_DIR; a consumer
-# that already has pp_common keeps its own (it must be v1.8.0 or newer: PublicAddress).
-include(FetchContent)
-set(PP_CPP_COMMON_SOURCE_DIR "" CACHE PATH "Optional local checkout of pp-cpp-common (overrides FetchContent)")
-set(PP_CPP_COMMON_GIT_TAG "v1.8.0" CACHE STRING "Release tag on pp-cpp-common")
+# pp-cpp-common at the pin in cmake/PpPins.cmake (read by path: a consumer's own PpPins on the module path is not this
+# one), or a local checkout (PP_CPP_COMMON_SOURCE_DIR, PP_SIBLINGS_DIR). A build that already has pp_common keeps its
+# own (it must be v1.8.0 or newer: PublicAddress), and a build that pinned it first keeps its tag (CS016).
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/PpPins.cmake")
 if(NOT TARGET pp_common)
-  set(PP_COMMON_BUILD_TESTS OFF CACHE BOOL "Build pp-cpp-common tests")
-  if(PP_CPP_COMMON_SOURCE_DIR)
-    add_subdirectory("${PP_CPP_COMMON_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/_deps/pp_cpp_common-build" EXCLUDE_FROM_ALL)
-  else()
-    FetchContent_Declare(pp_cpp_common GIT_REPOSITORY https://github.com/people-post/pp-cpp-common.git
-                                       GIT_TAG ${PP_CPP_COMMON_GIT_TAG})
-    FetchContent_MakeAvailable(pp_cpp_common)
-  endif()
+  pp_pin_make_available(pp-cpp-common)
 endif()
 if(NOT TARGET pp_common)
   message(FATAL_ERROR "pp-cpp-mesh-types requires target pp_common from pp-cpp-common")
@@ -72,9 +67,22 @@ install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
 if(PP_MESH_TYPES_BUILD_TESTS)
   enable_testing()
+  # googletest: a build that already has one (a consumer's own) keeps it (CS015); otherwise pp's version, under this
+  # directory's binary folder. Its options are plain variables, which its option() and set(CACHE) honour.
   if(NOT TARGET GTest::gtest)
-    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-    FetchContent_Declare(googletest GIT_REPOSITORY https://github.com/google/googletest.git GIT_TAG v1.14.0)
+    include(FetchContent)
+    set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+    set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
+    set(gtest_force_shared_crt ON)
+    set(INSTALL_GTEST OFF)
+    FetchContent_Declare(
+      googletest
+      GIT_REPOSITORY https://github.com/google/googletest.git
+      GIT_TAG v1.14.0
+      SOURCE_DIR ${CMAKE_CURRENT_BINARY_DIR}/_deps/googletest-src
+      BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/_deps/googletest-build
+      SUBBUILD_DIR ${CMAKE_CURRENT_BINARY_DIR}/_deps/googletest-subbuild
+    )
     FetchContent_MakeAvailable(googletest)
   endif()
   add_executable(pp_mesh_types_test

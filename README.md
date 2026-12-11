@@ -28,6 +28,9 @@ to this one.
 
 ## Versions
 
+- **v2.2.0**: builds inside another project (pp-specs cpp-source-layout § 8): tests on only as the top-level project,
+  pp-cpp-common from a pin list (`cmake/PpPins.cmake`, the pin mechanism copied from pp-cpp-common), a consumer job in
+  CI. No change to the headers.
 - **v2.0.0**: `MeshCapacityConfig::links` leaves — the link table's size is `MeshLimits::max_links`, in the new
   `MeshLimits.h` (the overrides' vocabulary, so a config carries them below the library that runs the mesh).
 - **v1.0.0**: all of `mesh/types` as the library that runs the mesh had them, unchanged.
@@ -41,30 +44,20 @@ links this repo instead of building its own; a build cannot have both copies (th
 ## Build
 
 ```bash
-cmake -S . -B build -DPP_MESH_TYPES_BUILD_TESTS=ON
+cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-`-DPP_CPP_COMMON_SOURCE_DIR=<checkout>` builds against a local pp-cpp-common. CI builds and tests on Ubuntu 24.04,
-Windows 2022 and macOS 15, and checks formatting with clang-format 23.1.5 (`scripts/check_format.sh`).
+Tests are on when this is the top-level project. Building on its own, inside another project, and the pins:
+[docs/BUILD.md](docs/BUILD.md). CI builds and tests on Ubuntu 24.04, Windows 2022 and macOS 15, configures a minimal
+consumer, and checks formatting with clang-format 23.1.5 (`scripts/check_format.sh`).
 
-## Consume (FetchContent)
+## Consume
 
-Pin a release tag cut from `main` (do not track `main`):
-
-```cmake
-include(FetchContent)
-FetchContent_Declare(
-  pp_cpp_mesh_types
-  GIT_REPOSITORY https://github.com/people-post/pp-cpp-mesh-types.git
-  GIT_TAG v1.0.0
-)
-FetchContent_MakeAvailable(pp_cpp_mesh_types)
-target_link_libraries(your_target PUBLIC pp_mesh_types)
-```
-
-It needs pp-cpp-common v1.8.0 or newer; a build that already has `pp_common` keeps its own.
+Pin a release tag cut from `main` (do not track `main`) and link `pp::mesh_types`: [docs/BUILD.md § Inside another
+project](docs/BUILD.md#inside-another-project). It needs pp-cpp-common v1.8.0 or newer; a build that already has
+`pp_common` keeps its own.
 
 ## Releasing and contributing
 
