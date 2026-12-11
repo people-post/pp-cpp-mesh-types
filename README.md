@@ -20,7 +20,7 @@ to this one.
 | `MeshHopDial.h` | Reading a multiaddr for a dial: same /24, private host, publicly dialable host |
 | `RelayScope.h` | Relay scope bands for picking a relay to escalate to, as bit flags |
 | `ServiceLoad.h` | How busy a node is, per service it offers, as the node judges and reports it |
-| `MediaChannel.h` | A media frame's channel: track kind and level |
+| `MediaChannel.h` | A media frame's channel: track kind (audio, video, data) and level or data channel |
 | `MeshConfigTypes.h` | A node's capabilities, and its DHT, capacity and media-relay configuration |
 | `MeshLimits.h` | A host's limits (v2.0): the link table, Amp's budgets, the turn budget, the live paths' timers — the overrides a config carries (`mesh.limits`); the library that runs the mesh holds the role presets |
 | `MeshExecutors.h` | Where a mesh hands work off its I/O lane, given by its host |
