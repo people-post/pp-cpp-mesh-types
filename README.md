@@ -28,6 +28,7 @@ to this one.
 
 ## Versions
 
+- **v2.4.0**: `MeshLimits::unanswered_send_window` — how long a link's sends may go unanswered before it is probed.
 - **v2.2.0**: builds inside another project (pp-specs cpp-source-layout § 8): tests on only as the top-level project,
   pp-cpp-common from a pin list (`cmake/PpPins.cmake`, the pin mechanism copied from pp-cpp-common), a consumer job in
   CI. No change to the headers.

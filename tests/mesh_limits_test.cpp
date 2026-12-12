@@ -9,9 +9,10 @@
 TEST(MeshLimitsTest, ADefaultOneOverridesNothing) {
   const pp::mesh::MeshLimits limits;
   EXPECT_FALSE(limits.max_links || limits.max_pending_inbound || limits.per_source || limits.max_sources ||
-               limits.per_association || limits.opens || limits.min_rekey_interval || limits.turn_budget ||
-               limits.active_heartbeat || limits.standby_heartbeat || limits.active_silence_failover ||
-               limits.active_silence_lost || limits.reconnect_window || limits.migrate_timeout);
+               limits.per_association || limits.opens || limits.min_rekey_interval || limits.unanswered_send_window ||
+               limits.turn_budget || limits.active_heartbeat || limits.standby_heartbeat ||
+               limits.active_silence_failover || limits.active_silence_lost || limits.reconnect_window ||
+               limits.migrate_timeout);
 }
 
 // The link table's size left the services' capacity (v2.0): it is MeshLimits::max_links.
