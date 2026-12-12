@@ -94,6 +94,7 @@ if(PP_MESH_TYPES_BUILD_TESTS)
   endif()
   add_executable(pp_mesh_types_test
     tests/address_disclosure_test.cpp
+    tests/dial_worthy_multiaddrs_test.cpp
     tests/media_channel_test.cpp
     tests/mesh_hop_dial_test.cpp
     tests/mesh_limits_test.cpp
