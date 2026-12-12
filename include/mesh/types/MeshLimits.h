@@ -48,6 +48,13 @@ struct MeshLimits {
   std::optional<uint32_t> opens;
   /** A peer's rekey requests answered at most this often (Amp rekeys only when asked; one held completes late). */
   std::optional<std::chrono::milliseconds> min_rekey_interval;
+  /**
+   * A link whose sends go unanswered this long is probed, and let go if the probe goes unanswered (Amp's
+   * unanswered_send_window, v2.4): 15 s for every role — both ends of a link must be as patient, since an end that let
+   * go discards the other's packets without a word. Shorter frees a vanished peer sooner and turns a longer outage of
+   * the sender's own network into a redial. 0: never probed for it.
+   */
+  std::optional<std::chrono::milliseconds> unanswered_send_window;
 
   // The io lane.
 
