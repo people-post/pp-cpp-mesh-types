@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-mesh-types VERSION 2.4.0 LANGUAGES CXX)
+project(pp-cpp-mesh-types VERSION 2.5.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -94,6 +94,7 @@ if(PP_MESH_TYPES_BUILD_TESTS)
   endif()
   add_executable(pp_mesh_types_test
     tests/address_disclosure_test.cpp
+    tests/dial_worthy_multiaddrs_test.cpp
     tests/media_channel_test.cpp
     tests/mesh_hop_dial_test.cpp
     tests/mesh_limits_test.cpp
