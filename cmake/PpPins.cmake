@@ -5,4 +5,4 @@
 include(PpFetchPin)
 
 #      repo           tag             used by
-pp_pin(pp-cpp-common  TAG v1.10.0)    # the runtime, JSON, PublicAddress (v1.8.0 or newer)
+pp_pin(pp-cpp-common  TAG v1.11.1)    # the runtime, JSON, PublicAddress (v1.8.0 or newer)
