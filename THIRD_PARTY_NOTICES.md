@@ -1,16 +1,19 @@
-# Third-party notices
+# Third-party notices: pp-cpp-mesh-types
 
-What third-party code this repository carries, so that a product that pins it can credit the authors (pp-specs
-cpp-source-layout CS023, README § 11). `UPSTREAM.json` records each component; pp-cpp-common's
-`scripts/check_third_party_notices.py`, copied here, keeps both in step with what is vendored and fetched. pp's own
+pp-cpp-mesh-types carries no third-party code that can reach a consumer's binary or package: nothing is vendored
+here, and the library links no third-party library. What it fetches is used only to build its tests.
+
+A product that pins this repository joins this file to its own notices, as for every repository it pins (pp-specs
+cpp-source-layout CS023). `UPSTREAM.json` lists the components below, and `scripts/check_third_party_notices.py`
+(pp-cpp-common's, copied unchanged) keeps this file in step with it and with what is vendored and fetched. pp's own
 repositories, pinned in `cmake/PpPins.cmake`, carry their own file.
 
-## Can reach a binary
+## Build and test only
 
-None: no third-party code or asset from this repository ends up in a consumer's binary or package.
+### GoogleTest
 
-## Build and test only (not shipped)
-
-- **googletest**, BSD-3-Clause, <https://github.com/google/googletest>.
-  - **Fetched:** `https://github.com/google/googletest.git` at `v1.14.0` by `CMakeLists.txt` (this repository's
-    tests) and by `cmake/consumers/basic` (the consumer build check).
+- **Version:** 1.14.0 (tag `v1.14.0`)
+- **Source:** https://github.com/google/googletest
+- **Licence:** `BSD-3-Clause`
+- **In this repository:** `CMakeLists.txt`: fetched for the tests when the including project has no `GTest::gtest`; also `cmake/consumers/basic/CMakeLists.txt`, the CI consumer check's own
+- **Changed by pp:** no
