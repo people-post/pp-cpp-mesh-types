@@ -15,6 +15,10 @@ mesh. Each record has one definition, and using it doesn't pull in the engines.
 pp-cpp-common only (`Error`/`Roe`, the `Value` tree, public-address checks), pinned in `cmake/PpPins.cmake`. Tests use
 googletest.
 
+No third-party code ships from here; `THIRD_PARTY_NOTICES.md` and `UPSTREAM.json` say so and list the test-only
+googletest (pp-specs cpp-source-layout CS023). `scripts/check_third_party_notices.py` (pp-cpp-common's, copied
+unchanged) keeps them true.
+
 ## Docs
 
 - [README.md](README.md): what the types are for and how to consume the library.
