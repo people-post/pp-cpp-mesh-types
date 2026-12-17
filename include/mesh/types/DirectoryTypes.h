@@ -23,6 +23,12 @@ struct DirectoryEndpoint {
   std::string peer_id;
   std::vector<std::string> multiaddrs;
   int64_t updated_at = 0;
+  /**
+   * The relays holding this device's reservations (RelayNames.h): PeerIds, best first, at most kMaxNamedRelays, kept as
+   * NamedRelays keeps them. A device nothing can dial directly has relays and no multiaddrs. Empty: none named (a
+   * directory or device from before the field), dialed as before.
+   */
+  std::vector<std::string> relays;
 };
 
 struct ContactId {

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-mesh-types VERSION 2.5.1 LANGUAGES CXX)
+project(pp-cpp-mesh-types VERSION 2.6.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -54,6 +54,7 @@ endfunction()
 add_library(pp_mesh_types STATIC
   src/AddressDisclosure.cpp
   src/MeshHopDial.cpp
+  src/RelayNames.cpp
   src/ServiceLoad.cpp)
 add_library(pp::mesh_types ALIAS pp_mesh_types)
 target_include_directories(pp_mesh_types PUBLIC
@@ -99,6 +100,7 @@ if(PP_MESH_TYPES_BUILD_TESTS)
     tests/mesh_hop_dial_test.cpp
     tests/mesh_limits_test.cpp
     tests/public_address_test.cpp
+    tests/relay_names_test.cpp
     tests/service_load_test.cpp)
   target_link_libraries(pp_mesh_types_test PRIVATE GTest::gtest GTest::gtest_main pp_mesh_types)
   pp_mesh_types_apply_warnings(pp_mesh_types_test)

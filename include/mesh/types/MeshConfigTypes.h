@@ -105,6 +105,8 @@ struct MeshPricingConfig {
 struct MeshDirectoryNode {
   std::string peer_id;
   std::vector<std::string> multiaddrs;
+  /** The relays holding its reservations (DirectoryEndpoint::relays, RelayNames.h); empty: none named. */
+  std::vector<std::string> relays;
   bool circuit_relay = false;
   bool media_relay = false;
   bool dht = false;
