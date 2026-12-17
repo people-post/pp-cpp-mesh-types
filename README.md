@@ -19,6 +19,7 @@ to this one.
 | `MeshHopTypes.h` | Hop candidates: affinity, reachability class, and the roles a candidate may be used for |
 | `MeshHopDial.h` | Reading a multiaddr for a dial: same /24, private host, publicly dialable host |
 | `DialWorthyMultiaddrs.h` | The addresses worth publishing or dialling from off the node's own network: local-scope ones go beside a public one (v2.5) |
+| `RelayNames.h` | The relays a host names (v2.6): PeerIds holding its reservations, best first, at most 4, and how a reader keeps them; a directory endpoint carries them (`DirectoryEndpoint::relays`) |
 | `RelayScope.h` | Relay scope bands for picking a relay to escalate to, as bit flags |
 | `ServiceLoad.h` | How busy a node is, per service it offers, as the node judges and reports it |
 | `MediaChannel.h` | A media frame's channel: track kind (audio, video, data) and level or data channel |
@@ -29,6 +30,9 @@ to this one.
 
 ## Versions
 
+- **v2.6.0**: `RelayNames.h` (`kMaxNamedRelays`, `IsPeerIdText`, `NamedRelays`) `DirectoryEndpoint::relays` and
+  `MeshDirectoryNode::relays`: the relays a host names, so a directory row can say where a host nothing dials directly
+  is reached.
 - **v2.5.0**: `DialWorthyMultiaddrs` (`mesh/types/DialWorthyMultiaddrs.h`, `pp::mesh`), moved down so the library that runs the mesh can use it.
 - **v2.4.0**: `MeshLimits::unanswered_send_window` — how long a link's sends may go unanswered before it is probed.
 - **v2.2.0**: builds inside another project (pp-specs cpp-source-layout § 8): tests on only as the top-level project,
