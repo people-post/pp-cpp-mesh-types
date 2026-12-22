@@ -1,0 +1,6 @@
+/ip4/203.0.113.7/udp/4001/adp/p2p/QmeKYz9h9AozszFqAkRzwxx4xGheEMYRVrLHuh7EMG7Bie
+/ip4/192.168.1.20/udp/4001/adp
+/ip6/2001:db8::7/udp/4001/adp
+/ip6/fe80::1/udp/4001/adp
+/ip4/192.168.1.21/udp/4002/adp
+/dns4/relay.example/udp/4001/adp
