@@ -34,8 +34,8 @@ cmake -S . -B build -DPP_MESH_TYPES_BUILD_TESTS=ON && cmake --build build && cte
 ```
 
 `-DPP_CPP_COMMON_SOURCE_DIR=<checkout>` builds against a local pp-cpp-common. Warnings are errors
-(`PP_MESH_TYPES_WARNINGS_AS_ERRORS`, on by default). CI builds and tests on Linux, Windows and macOS, and builds
-`cmake/consumers/basic`.
+(`PP_MESH_TYPES_WARNINGS_AS_ERRORS`, on by default). CI builds and tests on Linux, Windows and macOS, runs the fuzz
+targets under libFuzzer (`tests/fuzz/`), and builds `cmake/consumers/basic`.
 
 ## Rules here
 
@@ -56,4 +56,5 @@ cmake -S . -B build -DPP_MESH_TYPES_BUILD_TESTS=ON && cmake --build build && cte
 |------|---------------|
 | Add a type or field | `include/mesh/types/`, a test in `tests/` (one `*_test.cpp` per header with behaviour, registered in `CMakeLists.txt`) |
 | Change what a consumer sees | `CMakeLists.txt`, [docs/BUILD.md](docs/BUILD.md), `cmake/consumers/basic` |
+| A decoder of outside bytes (its fuzz target) | [tests/fuzz/README.md](tests/fuzz/README.md) |
 | Release | [docs/RELEASE.md](docs/RELEASE.md): version bump last, tag the green merge commit |
