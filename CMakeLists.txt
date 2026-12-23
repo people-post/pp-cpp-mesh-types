@@ -105,6 +105,8 @@ if(PP_MESH_TYPES_BUILD_TESTS)
   target_link_libraries(pp_mesh_types_test PRIVATE GTest::gtest GTest::gtest_main pp_mesh_types)
   pp_mesh_types_apply_warnings(pp_mesh_types_test)
   include(GoogleTest)
-  gtest_discover_tests(pp_mesh_types_test DISCOVERY_TIMEOUT 60)
+  # PRE_TEST: the test list is read when ctest runs, not after each build. CMake 4.4's POST_BUILD discovery drops
+  # TEST_TARGET, so every test binary in a folder writes one file and parallel builds race on it.
+  gtest_discover_tests(pp_mesh_types_test DISCOVERY_TIMEOUT 60 DISCOVERY_MODE PRE_TEST)
   add_subdirectory(tests/fuzz)
 endif()
