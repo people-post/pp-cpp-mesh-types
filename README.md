@@ -13,8 +13,8 @@ to this one.
 
 | Header | What it holds |
 |---|---|
-| `DirectoryTypes.h` | The directory's (phone book's) vocabulary: identity kinds, the devices under an Account ID, hits |
-| `IDirectoryClient.h` | The directory client interface (HTTP, Amp, failover and mocks implement it) |
+| `DirectoryTypes.h` | The directory's node list: the mesh nodes it lists and the devices under a node's Account ID |
+| `IDirectoryClient.h` | The directory client interface for the node list (HTTP, Amp, failover and mocks implement it) |
 | `AddressDisclosure.h` | Who may learn this device's network address (everyone, contacts, friendly, nobody) |
 | `MeshHopTypes.h` | Hop candidates: affinity, reachability class, and the roles a candidate may be used for |
 | `MeshHopDial.h` | Reading a multiaddr for a dial: same /24, private host, publicly dialable host |
@@ -24,12 +24,21 @@ to this one.
 | `ServiceLoad.h` | How busy a node is, per service it offers, as the node judges and reports it |
 | `MediaChannel.h` | A media frame's channel: track kind (audio, video, data) and level or data channel |
 | `MeshConfigTypes.h` | A node's capabilities, and its DHT, capacity and media-relay configuration |
-| `MeshLimits.h` | A host's limits (v2.0): the link table, Amp's budgets, the turn budget, the live paths' timers — the overrides a config carries (`mesh.limits`); the library that runs the mesh holds the role presets |
+| `MeshLimits.h` | A host's limits (v2.0): the link table, Amp's budgets, the turn budget — the overrides a config carries (`mesh.limits`); the library that runs the mesh holds the role presets |
 | `MeshExecutors.h` | Where a mesh hands work off its I/O lane, given by its host |
-| `PublicAddress.h` | Forwards to pp-cpp-common's `common/net/PublicAddress.h` (moved there in v1.8.0); leaves at the next major |
 
 ## Versions
 
+- **v3.0.0** (a major: each item below removes a type, a field or a header):
+  - The people words leave: `DirectoryHit`, `ContactId`, `ContactIdKind`, `ProfileIconRef`, the helpers only they
+    used (`PreferredDirectoryEndpoint`, `FlattenDirectoryEndpoints`, `DirectoryEndpointHasPeerId`,
+    `DirectoryHasMultiaddr`) and `IDirectoryClient`'s two people calls (`SearchPeople`, `LookupByAccount`). They are
+    not this repo's. `IDirectoryClient` keeps the node list (`ListMeshNodes`, `MeshNodeHit`, `DirectoryEndpoint`).
+  - `MeshLimits` loses the live paths' six timers (`active_heartbeat`, `standby_heartbeat`,
+    `active_silence_failover`, `active_silence_lost`, `reconnect_window`, `migrate_timeout`). The library that runs
+    the live paths holds its own; the mesh never read them.
+  - `PublicAddress.h` goes, as v1.8.0 said it would: include pp-cpp-common's `common/net/PublicAddress.h`
+    (`pp::common::net::IsPublicIPv4`, `IsPublicIPv6`).
 - **v2.6.0**: `RelayNames.h` (`kMaxNamedRelays`, `IsPeerIdText`, `NamedRelays`) `DirectoryEndpoint::relays` and
   `MeshDirectoryNode::relays`: the relays a host names, so a directory row can say where a host nothing dials directly
   is reached.

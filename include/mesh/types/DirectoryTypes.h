@@ -1,22 +1,17 @@
 #pragma once
 
 /**
- * Shared directory / phone-book vocabulary.
- * Domain peers (net, mesh, people, messaging) include this instead of each other.
+ * The directory's node list: the mesh nodes it lists (MeshNodeHit) and the devices under a node's Account ID
+ * (DirectoryEndpoint). The people words (a person's hit, the contact's ids, the icon) and the two people calls left in
+ * v3.0.0; they are not this repo's.
  */
 
-#include <algorithm>
 #include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
 
 namespace pp::mesh {
-
-/** Identity handle kinds on a Contact / directory hit.
- *  Account = person (communicating identity, and its relay inbox); PeerId = device endpoint;
- *  Blockchain (CAIP-10) = find/lookup. */
-enum class ContactIdKind { Account, PeerId, Blockchain, Custom };
 
 /** One device under an Account ID. `updated_at` is Unix ms. */
 struct DirectoryEndpoint {
@@ -29,58 +24,6 @@ struct DirectoryEndpoint {
    * directory or device from before the field), dialed as before.
    */
   std::vector<std::string> relays;
-};
-
-struct ContactId {
-  ContactIdKind kind = ContactIdKind::Account;
-  std::string value;
-  bool primary = false;
-};
-
-/** Public directory icon reference (plaintext CDN). */
-struct ProfileIconRef {
-  std::string url;
-  std::string blob_id;
-  std::string kind;
-
-  bool empty() const { return url.empty() && blob_id.empty(); }
-};
-
-struct DirectoryHit {
-  std::string hit_id;
-  std::string display_name;
-  std::string nickname;
-  std::vector<ContactId> ids;
-  std::optional<std::string> account_id;
-  /**
-   * The account's keys and their binding, as a key card carries them (pp-specs `vectors/account_card_vectors.json`,
-   * `kem_binding_vectors.json`): `signing_public_key_b64` and `kem_public_key_b64` are typed blobs (the algorithm id
-   * byte, then the key); `kem_binding_b64` is the KEM binding v2 blob, `u8 2 ‖ ext area ‖ LenBytes signature (typed)`,
-   * the account's signature binding the KEM key to it. The mesh carries them for the app and verifies nothing in them.
-   */
-  std::optional<std::string> signing_public_key_b64;
-  std::optional<std::string> kem_public_key_b64;
-  std::optional<std::string> kem_binding_b64;
-  /**
-   * A key or the binding names an algorithm, or the binding a version, this build does not know: the bytes are kept
-   * as received, and the app reads the peer as "needs a newer app" rather than as having bad keys.
-   */
-  bool keys_update_needed = false;
-  std::vector<DirectoryEndpoint> endpoints;
-  std::vector<std::string> multiaddrs;
-  /** Initiation floor in pp_credit minor units; missing on wire → 0. */
-  int64_t initiation_floor = 0;
-  std::optional<ProfileIconRef> icon;
-  /** person | mesh_node; empty → treat as person for people search. */
-  std::string entity_kind;
-  int64_t seq = 0;
-  std::string expires_at;
-  /** Optional capability ads when provider includes them. */
-  bool has_capabilities = false;
-  bool circuit_relay = false;
-  bool media_relay = false;
-  bool dht = false;
-  bool ledger_gateway = false;
 };
 
 struct MeshCapabilitiesAd {
@@ -124,62 +67,5 @@ struct MeshNodeHit {
   std::string node_version;
   std::vector<std::string> features;
 };
-
-inline const DirectoryEndpoint* PreferredDirectoryEndpoint(const std::vector<DirectoryEndpoint>& endpoints) {
-  if (endpoints.empty()) {
-    return nullptr;
-  }
-  const DirectoryEndpoint* best = &endpoints.front();
-  for (const DirectoryEndpoint& endpoint : endpoints) {
-    if (endpoint.updated_at > best->updated_at) {
-      best = &endpoint;
-    }
-  }
-  return best;
-}
-
-inline bool DirectoryEndpointHasPeerId(const std::vector<ContactId>& ids, const std::string& peer_id) {
-  for (const ContactId& id : ids) {
-    if (id.kind == ContactIdKind::PeerId && id.value == peer_id) {
-      return true;
-    }
-  }
-  return false;
-}
-
-inline bool DirectoryHasMultiaddr(const std::vector<std::string>& multiaddrs, const std::string& multiaddr) {
-  for (const std::string& existing : multiaddrs) {
-    if (existing == multiaddr) {
-      return true;
-    }
-  }
-  return false;
-}
-
-/** Merge endpoint Peer IDs into `ids` and multiaddrs (newest first). Does not drop other id kinds. */
-inline void FlattenDirectoryEndpoints(std::vector<ContactId>& ids, std::vector<std::string>& multiaddrs,
-                                      const std::vector<DirectoryEndpoint>& endpoints) {
-  std::vector<const DirectoryEndpoint*> ordered;
-  ordered.reserve(endpoints.size());
-  for (const DirectoryEndpoint& endpoint : endpoints) {
-    ordered.push_back(&endpoint);
-  }
-  std::sort(ordered.begin(), ordered.end(),
-            [](const DirectoryEndpoint* a, const DirectoryEndpoint* b) { return a->updated_at > b->updated_at; });
-  std::vector<std::string> merged_multiaddrs;
-  for (const DirectoryEndpoint* endpoint : ordered) {
-    if (!endpoint->peer_id.empty() && !DirectoryEndpointHasPeerId(ids, endpoint->peer_id)) {
-      ids.push_back({ContactIdKind::PeerId, endpoint->peer_id, false});
-    }
-    for (const std::string& multiaddr : endpoint->multiaddrs) {
-      if (!multiaddr.empty() && !DirectoryHasMultiaddr(merged_multiaddrs, multiaddr)) {
-        merged_multiaddrs.push_back(multiaddr);
-      }
-    }
-  }
-  if (!endpoints.empty()) {
-    multiaddrs = std::move(merged_multiaddrs);
-  }
-}
 
 } // namespace pp::mesh

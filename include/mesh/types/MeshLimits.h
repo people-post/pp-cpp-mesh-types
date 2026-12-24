@@ -8,9 +8,9 @@
 namespace pp::mesh {
 
 /**
- * A host's limits, in one place (v2.0): the link table, Amp's budgets, the io lane's turn budget and the live paths'
- * timers. Vocabulary, so a config (an app's, an operator's `mesh.limits`) can carry it below the mesh. One struct twice
- * in the library that runs the mesh: a role's preset (PresetFor: every field set) and a host's overrides
+ * A host's limits, in one place (v2.0): the link table, Amp's budgets and the io lane's turn budget. Vocabulary, so a
+ * config (an app's, an operator's `mesh.limits`) can carry it below the mesh. One struct twice in the library that
+ * runs the mesh: a role's preset (PresetFor: every field set) and a host's overrides
  * (MeshHostConfig::limits: each field set replaces the preset's, one unset keeps it); EffectiveLimits merges the two —
  * what the host runs with, every field set (MeshHost::Limits, the operator snapshot's `limits`). For an Amp budget, 0
  * turns that limit off (Amp's meaning). An honest peer stays far under every budget; past one, a datagram is dropped
@@ -65,19 +65,6 @@ struct MeshLimits {
    * node's lane must not starve its keepalives either). 0: no budget.
    */
   std::optional<std::chrono::microseconds> turn_budget;
-
-  // The live paths' timers (mesh/live: LivePaths).
-
-  /** A heartbeat on the active path at least this often (500 ms), and on a standby (10 s). */
-  std::optional<std::chrono::milliseconds> active_heartbeat;
-  std::optional<std::chrono::milliseconds> standby_heartbeat;
-  /** The active path silent this long fails over to the standby (1.5 s), and is lost (3 s). */
-  std::optional<std::chrono::milliseconds> active_silence_failover;
-  std::optional<std::chrono::milliseconds> active_silence_lost;
-  /** How long a set that lost its last path waits for a new one before it is gone (30 s). */
-  std::optional<std::chrono::milliseconds> reconnect_window;
-  /** How long a migration's handshake may take once its control channel is open (5 s). */
-  std::optional<std::chrono::milliseconds> migrate_timeout;
 };
 
 } // namespace pp::mesh
