@@ -12,7 +12,7 @@ mesh. Each record has one definition, and using it doesn't pull in the engines.
 
 ## What it builds on
 
-pp-cpp-common only (`Error`/`Roe`, the `Value` tree, public-address checks), pinned in `cmake/PpPins.cmake`. Tests use
+pp-cpp-common only (`Error`/`Roe`, the `Value` tree, the executor), pinned in `cmake/PpPins.cmake`. Tests use
 googletest.
 
 No third-party code ships from here; `THIRD_PARTY_NOTICES.md` and `UPSTREAM.json` say so and list the test-only
@@ -46,8 +46,6 @@ targets under libFuzzer (`tests/fuzz/`), and builds `cmake/consumers/basic`.
 - **Everything under `include/` is public.** A change that breaks a consumer's build (a removed or renamed type, field
   or function, a changed signature or meaning) is a major; additions are minors. A record's fields that go over the
   wire or to disk follow their contract (pp-specs for a shared one).
-- **`PublicAddress.h` only forwards** to pp-cpp-common's `common/net/PublicAddress.h`. Change the rules there; this
-  header goes at the next major.
 - **Consumers build with warnings as errors:** deprecate in the doc comment, not with `[[deprecated]]`.
 
 ## Common tasks

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-mesh-types VERSION 2.6.0 LANGUAGES CXX)
+project(pp-cpp-mesh-types VERSION 3.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -26,7 +26,7 @@ endif()
 
 # pp-cpp-common at the pin in cmake/PpPins.cmake (read by path: a consumer's own PpPins on the module path is not this
 # one), or a local checkout (PP_CPP_COMMON_SOURCE_DIR, PP_SIBLINGS_DIR). A build that already has pp_common keeps its
-# own (it must be v1.8.0 or newer: PublicAddress), and a build that pinned it first keeps its tag (CS016).
+# own (it must be v1.8.0 or newer), and a build that pinned it first keeps its tag (CS016).
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/PpPins.cmake")
 if(NOT TARGET pp_common)
@@ -96,10 +96,10 @@ if(PP_MESH_TYPES_BUILD_TESTS)
   add_executable(pp_mesh_types_test
     tests/address_disclosure_test.cpp
     tests/dial_worthy_multiaddrs_test.cpp
+    tests/directory_client_test.cpp
     tests/media_channel_test.cpp
     tests/mesh_hop_dial_test.cpp
     tests/mesh_limits_test.cpp
-    tests/public_address_test.cpp
     tests/relay_names_test.cpp
     tests/service_load_test.cpp)
   target_link_libraries(pp_mesh_types_test PRIVATE GTest::gtest GTest::gtest_main pp_mesh_types)

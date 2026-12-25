@@ -3,17 +3,18 @@
 #include "mesh/types/DirectoryTypes.h"
 #include "common/Error.h"
 
-#include <string>
 #include <vector>
+
 namespace pp::mesh {
 
-/** Abstract directory / phone-book client (HTTP, Amp, failover, mocks). */
+/**
+ * The directory's node list, as the mesh reads it (HTTP, Amp, failover and mocks implement it). Since v3.0.0 it has
+ * no people calls: SearchPeople and LookupByAccount are not this repo's.
+ */
 class IDirectoryClient {
 public:
   virtual ~IDirectoryClient() = default;
-  virtual Roe<std::vector<DirectoryHit>> SearchPeople(const std::string& query) = 0;
-  virtual Roe<DirectoryHit> LookupByAccount(const std::string& account_id) = 0;
-  /** Infra / serving-node listings. Default empty for mocks / older providers. */
+  /** The serving nodes the directory lists. Default: none (a mock, or a provider that lists none). */
   virtual Roe<std::vector<MeshNodeHit>> ListMeshNodes() { return std::vector<MeshNodeHit>{}; }
 };
 
