@@ -53,6 +53,26 @@ TEST(AddressDisclosureTest, BlockedKeysAreKnown) {
   EXPECT_FALSE(policy.IsBlocked(""));
 }
 
+// A withheld key is never allowed our address, under any audience and even as a contact; it is not Blocked.
+TEST(AddressDisclosureTest, AWithheldKeyIsNeverAllowedAndIsNotBlocked) {
+  for (const auto audience :
+       {DirectAudience::Everyone, DirectAudience::Contacts, DirectAudience::Friendly, DirectAudience::Nobody}) {
+    auto policy = PolicyWith(audience);
+    policy.withheld = {"QmFriend", "QmStranger"};
+    EXPECT_FALSE(policy.AllowsDirect("QmFriend")) << DirectAudienceName(audience);
+    EXPECT_FALSE(policy.AllowsDirect("QmStranger")) << DirectAudienceName(audience);
+    EXPECT_FALSE(policy.IsBlocked("QmFriend")) << "its links are kept";
+    EXPECT_FALSE(policy.IsBlocked("QmStranger"));
+  }
+  auto everyone = PolicyWith(DirectAudience::Everyone);
+  everyone.withheld = {"QmStranger"};
+  EXPECT_TRUE(everyone.AllowsDirect("QmOther")) << "only the keys it holds";
+  AddressDisclosureGate gate;
+  gate.Publish(everyone);
+  EXPECT_FALSE(gate.AllowsDirect("QmStranger"));
+  EXPECT_FALSE(gate.IsBlocked("QmStranger"));
+}
+
 TEST(AddressDisclosureTest, OnlyEveryonePublishesAddresses) {
   EXPECT_TRUE(PublishesAddresses(DirectAudience::Everyone));
   EXPECT_FALSE(PublishesAddresses(DirectAudience::Contacts));

@@ -57,7 +57,7 @@ InboundAudience InboundAudienceFromName(const std::string_view name, const Inbou
 }
 
 bool AddressDisclosurePolicy::AllowsDirect(const std::string& peer_key) const {
-  if (peer_key.empty() || blocked.contains(peer_key)) {
+  if (peer_key.empty() || blocked.contains(peer_key) || withheld.contains(peer_key)) {
     return false;
   }
   switch (audience) {

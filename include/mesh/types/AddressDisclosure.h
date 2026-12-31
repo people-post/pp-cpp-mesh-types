@@ -11,7 +11,7 @@ namespace pp::mesh {
 /**
  * Who may learn this device's network address: peers we dial or punch toward, answer a punch from,
  * or send our listen addresses to. Everyone else reaches us through a
- * relay. Blocked peers are never allowed.
+ * relay. Blocked and withheld peers are never allowed.
  */
 enum class DirectAudience { Everyone, Contacts, Friendly, Nobody };
 
@@ -47,6 +47,12 @@ struct AddressDisclosurePolicy {
   /** Contacts marked Friendly (a subset of `contacts`). */
   std::unordered_set<std::string> friendly;
   std::unordered_set<std::string> blocked;
+  /**
+   * Keys never told our address, whatever the audience, and whose links are kept (IsBlocked is false for them). A
+   * direct link to one means it already knows the address; the set stops us telling it — on a link through a relay,
+   * by a punch, or in our listen addresses. Empty by default.
+   */
+  std::unordered_set<std::string> withheld;
 
   bool AllowsDirect(const std::string& peer_key) const;
   /** A Blocked contact's key (never reaches us: links dropped, messages discarded). */
